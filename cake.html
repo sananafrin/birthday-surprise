@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Cut the Cake ♡ — For My Boyfriend</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/cake.css?v=5" />
+</head>
+<body class="cake-page">
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Minimalist Pastel Navigation -->
+    <header class="navbar-wrap">
+      <nav class="navbar" aria-label="Cake page navigation">
+        <a href="index.html" class="nav-brand" id="cakeNavBrand" aria-label="For My Boyfriend">
+          <img src="public/images/brand-logo.png?v=3" alt="For My Boyfriend Logo" class="nav-brand-logo" width="44" height="44" />
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="index.html#memories">Memories</a></li>
+          <li><a href="index.html#messages">Messages</a></li>
+          <li><a href="cake.html" class="active">Birthday</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="music-toggle-btn"
+            id="cakeNavMusicBtn"
+            data-music-toggle
+            aria-pressed="false"
+            aria-label="Toggle birthday song"
+          >
+            <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span data-music-label>Music</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="cake-main">
+      <div class="container">
+        <section class="cake-card-container">
+          <header class="cake-header">
+            <span class="section-pill">🎂 Birthday Wish</span>
+            <h1 class="cake-title">Let's Cut the Cake ♡</h1>
+            <p class="cake-subtitle">Make a wish, then slide the knife to cut the cake! 🎂 ♡</p>
+
+            <div class="cake-audio-bar">
+              <span class="cake-audio-status" id="cakeSongStatus">🎵 Tap play or slide knife for Birthday Song</span>
+              <button type="button" class="cake-mini-btn" id="cakePlayBtn">▶ Play Song</button>
+              <button type="button" class="cake-mini-btn" data-mute-toggle>🔊 Mute</button>
+            </div>
+          </header>
+
+          <!-- Interactive Cake Stage -->
+          <div class="cake-stage-wrap" id="cakeStageWrap">
+            <canvas id="cakeEffectsCanvas" aria-hidden="true"></canvas>
+
+            <svg
+              id="cakeSceneSvg"
+              class="cake-svg"
+              viewBox="0 0 640 400"
+              role="img"
+              aria-label="Interactive chocolate drip birthday cake with five pink candles"
+            >
+              <defs>
+                <!-- Gradients -->
+                <linearGradient id="creamFrosting" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF9" />
+                  <stop offset="65%" stop-color="#FFF2E6" />
+                  <stop offset="100%" stop-color="#F6DECC" />
+                </linearGradient>
+                <linearGradient id="chocDrip" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5E3124" />
+                  <stop offset="100%" stop-color="#3E1D14" />
+                </linearGradient>
+                <linearGradient id="spongeDark" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6A3B2C" />
+                  <stop offset="100%" stop-color="#4A251A" />
+                </linearGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#F3DCE9" />
+                </linearGradient>
+                <linearGradient id="pinkCandle" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFB6D5" />
+                  <stop offset="50%" stop-color="#FF8EC0" />
+                  <stop offset="100%" stop-color="#F42D83" />
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stop-color="#FFF7B2" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#FFBE4D" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FFBE4D" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="heartLampGlowGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF8DC1" stop-opacity="0.58" />
+                  <stop offset="65%" stop-color="#FFB6D5" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#FFB6D5" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="knifeBladeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="48%" stop-color="#E5EAF2" />
+                  <stop offset="100%" stop-color="#B9C4D4" />
+                </linearGradient>
+
+                <!-- Clean clip paths for left cake body vs right wedge slice (cut seam x = 368) -->
+                <clipPath id="cakeLeftClip">
+                  <rect x="0" y="0" width="368" height="400" />
+                </clipPath>
+                <clipPath id="cakeRightClip">
+                  <rect x="368" y="0" width="272" height="400" />
+                </clipPath>
+              </defs>
+
+              <!-- Soft tabletop shadow -->
+              <ellipse cx="320" cy="356" rx="255" ry="20" fill="rgba(244, 45, 131, 0.08)" />
+
+              <!-- LEFT GIFT BOX & MINIMAL FLOWERS -->
+              <g id="leftDecorations">
+                <!-- Minimal pink flowers -->
+                <g transform="translate(54, 314)">
+                  <path d="M0,18 Q-6,2 -12,-8" stroke="#96C2A3" stroke-width="2.5" fill="none" />
+                  <path d="M0,18 Q6,4 14,-4" stroke="#96C2A3" stroke-width="2.5" fill="none" />
+                  <circle cx="-12" cy="-10" r="6" fill="#FFB6D5" />
+                  <circle cx="-16" cy="-14" r="4" fill="#FCE4F1" />
+                  <circle cx="-8" cy="-14" r="4" fill="#FCE4F1" />
+                  <circle cx="-12" cy="-10" r="2.5" fill="#FFE082" />
+                  <circle cx="14" cy="-6" r="5" fill="#DCCBFF" />
+                  <circle cx="14" cy="-6" r="2" fill="#FFF9FC" />
+                </g>
+
+                <!-- Gift Box on Left -->
+                <g transform="translate(72, 266)">
+                  <rect x="0" y="16" width="66" height="54" rx="10" fill="#FFB6D5" stroke="#FFF9FC" stroke-width="1.5" />
+                  <rect x="-4" y="6" width="74" height="14" rx="6" fill="#FF92C2" stroke="#FFF9FC" stroke-width="1.5" />
+                  <rect x="27" y="6" width="12" height="64" rx="2" fill="#FFF9FC" opacity="0.92" />
+                  <rect x="0" y="38" width="66" height="9" fill="#FFF9FC" opacity="0.85" />
+                  <path d="M33,6 C20,-8 10,2 22,6 Z" fill="#F42D83" />
+                  <path d="M33,6 C46,-8 56,2 44,6 Z" fill="#FF73B0" />
+                  <circle cx="33" cy="6" r="4" fill="#FFF9FC" />
+                </g>
+              </g>
+
+              <!-- RIGHT GLOWING HEART LAMP & FLOWERS -->
+              <g id="rightDecorations">
+                <g transform="translate(534, 272)">
+                  <circle cx="0" cy="-10" r="48" fill="url(#heartLampGlowGrad)" class="heart-lamp-glow" />
+                  <!-- Lamp stand -->
+                  <rect x="-18" y="48" width="36" height="12" rx="6" fill="#E9DFFF" stroke="#FFF9FC" stroke-width="1.5" />
+                  <rect x="-3" y="24" width="6" height="26" fill="#DCCBFF" />
+                  <!-- Heart lamp shade -->
+                  <path
+                    d="M0,26 C-26,8 -34,-18 -16,-28 C-5,-34 0,-22 0,-18 C0,-22 5,-34 16,-28 C34,-18 26,8 0,26 Z"
+                    fill="#FF8CC0"
+                    stroke="#FFF9FC"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M-12,-18 C-16,-16 -18,-10 -14,-4"
+                    stroke="#FFF9FC"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    fill="none"
+                    opacity="0.85"
+                  />
+                </g>
+
+                <!-- Minimal flowers right -->
+                <g transform="translate(580, 314)">
+                  <path d="M0,18 Q4,4 10,-6" stroke="#96C2A3" stroke-width="2.5" fill="none" />
+                  <circle cx="10" cy="-8" r="6" fill="#FFB6D5" />
+                  <circle cx="10" cy="-8" r="2.2" fill="#FFE082" />
+                </g>
+              </g>
+
+              <!-- PORCELAIN CAKE STAND -->
+              <g id="cakeStand">
+                <ellipse cx="320" cy="346" rx="70" ry="12" fill="#E7CFE0" />
+                <path d="M294,308 L346,308 L338,342 L302,342 Z" fill="url(#plateGrad)" stroke="#EAD3E2" stroke-width="1.5" />
+                <ellipse cx="320" cy="306" rx="160" ry="22" fill="url(#plateGrad)" stroke="#F2DCE9" stroke-width="2" />
+                <ellipse cx="320" cy="303" rx="146" ry="16" fill="#FFFDFD" opacity="0.85" />
+              </g>
+
+              <!-- ============================================================
+                   EXPOSED INNER LAYERS OF MAIN CAKE (revealed when slice separates)
+                   ============================================================ -->
+              <g id="cakeInnerLeft" opacity="0">
+                <!-- Cross-section plane along x=368 extending slightly in 3D perspective -->
+                <polygon points="368,176 392,163 392,282 368,298" fill="url(#spongeDark)" />
+                <!-- Cream filling layers inside cake -->
+                <polygon points="368,208 392,195 392,205 368,218" fill="#FFF5EA" />
+                <polygon points="368,244 392,231 392,241 368,254" fill="#FFB6D5" />
+                <polygon points="368,274 392,261 392,269 368,282" fill="#FFF5EA" />
+                <!-- Top cream & chocolate drip rim on cut edge -->
+                <polygon points="368,176 392,163 392,171 368,184" fill="#532B20" />
+              </g>
+
+              <!-- ============================================================
+                   LEFT / MAIN CAKE PORTION (clipped at x <= 368)
+                   ============================================================ -->
+              <g id="cakeLeftPart" clip-path="url(#cakeLeftClip)">
+                <!-- Cake body (cream frosting) -->
+                <path
+                  d="M196,178 L196,282 C196,298 251,308 320,308 C389,308 444,298 444,282 L444,178 Z"
+                  fill="url(#creamFrosting)"
+                  stroke="#EED6C4"
+                  stroke-width="1.5"
+                />
+                <!-- Top ellipse cream -->
+                <ellipse cx="320" cy="178" rx="124" ry="26" fill="#FFF9F2" stroke="#F0D9C8" stroke-width="1.2" />
+
+                <!-- Chocolate drip topping -->
+                <path
+                  d="M196,178 C196,162 251,152 320,152 C389,152 444,162 444,178
+                     C444,191 436,216 429,216 C422,216 418,194 410,196
+                     C401,198 398,232 390,232 C382,232 379,198 370,199
+                     C362,200 356,226 348,226 C340,226 336,200 326,201
+                     C316,202 312,238 303,238 C294,238 290,202 280,201
+                     C270,200 264,228 256,228 C248,228 244,198 234,197
+                     C225,196 221,222 213,222 C205,222 196,193 196,178 Z"
+                  fill="url(#chocDrip)"
+                />
+                <!-- Chocolate gloss highlight -->
+                <path
+                  d="M222,168 C255,158 310,157 355,160"
+                  stroke="rgba(255, 224, 210, 0.35)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+
+                <!-- Strawberries & Cherries (Left & Center) -->
+                <g transform="translate(226, 162)">
+                  <path d="M0,-12 C9,-12 13,-2 8,7 C5,12 -5,12 -8,7 C-13,-2 -9,-12 0,-12 Z" fill="#F0386B" />
+                  <path d="M-7,-11 Q0,-17 7,-11 Q0,-8 -7,-11 Z" fill="#6BBF78" />
+                  <circle cx="-3" cy="-2" r="1" fill="#FFE8A3" />
+                  <circle cx="3" cy="1" r="1" fill="#FFE8A3" />
+                  <circle cx="0" cy="5" r="1" fill="#FFE8A3" />
+                </g>
+                <g transform="translate(274, 154)">
+                  <circle cx="0" cy="3" r="9.5" fill="#D91E53" />
+                  <circle cx="-3" cy="0" r="2.5" fill="rgba(255,255,255,0.45)" />
+                  <path d="M0,-6 Q4,-18 11,-20" stroke="#7A4C3E" stroke-width="2" fill="none" />
+                </g>
+                <g transform="translate(322, 152)">
+                  <path d="M0,-12 C9,-12 13,-2 8,7 C5,12 -5,12 -8,7 C-13,-2 -9,-12 0,-12 Z" fill="#E82C62" />
+                  <path d="M-7,-11 Q0,-17 7,-11 Q0,-8 -7,-11 Z" fill="#6BBF78" />
+                  <circle cx="-2" cy="0" r="1" fill="#FFE8A3" />
+                  <circle cx="3" cy="4" r="1" fill="#FFE8A3" />
+                </g>
+
+                <!-- Chocolate Birthday Plaque -->
+                <g transform="translate(242, 232)">
+                  <rect x="0" y="0" width="120" height="52" rx="11" fill="#462218" stroke="#FFE2B8" stroke-width="1.8" />
+                  <text x="60" y="22" text-anchor="middle" fill="#FFF7EE" font-family="'Dancing Script', cursive" font-size="16" font-weight="700">
+                    Happy Birthday
+                  </text>
+                  <text x="60" y="40" text-anchor="middle" fill="#FFB6D5" font-family="'Dancing Script', cursive" font-size="15.5" font-weight="700">
+                    My Love ♡
+                  </text>
+                </g>
+
+                <!-- 4 of 5 Pink Birthday Candles on Main Cake -->
+                <g class="candles-left">
+                  <!-- Candle 1 -->
+                  <g transform="translate(246, 128)">
+                    <circle cx="0" cy="-12" r="14" fill="url(#flameGlow)" />
+                    <path class="candle-flame" d="M0,-22 C5,-14 5,-6 0,-4 C-5,-6 -5,-14 0,-22 Z" fill="#FFB830" />
+                    <path class="candle-flame" d="M0,-18 C2.5,-13 2.5,-7 0,-5 C-2.5,-7 -2.5,-13 0,-18 Z" fill="#FFF6AE" />
+                    <rect x="-4.5" y="0" width="9" height="36" rx="4" fill="url(#pinkCandle)" />
+                    <path d="M-4,10 L4,14 M-4,22 L4,26" stroke="#FFF9FC" stroke-width="1.5" opacity="0.65" />
+                  </g>
+                  <!-- Candle 2 -->
+                  <g transform="translate(280, 118)">
+                    <circle cx="0" cy="-12" r="14" fill="url(#flameGlow)" />
+                    <path class="candle-flame" d="M0,-22 C5,-14 5,-6 0,-4 C-5,-6 -5,-14 0,-22 Z" fill="#FFB830" />
+                    <path class="candle-flame" d="M0,-18 C2.5,-13 2.5,-7 0,-5 C-2.5,-7 -2.5,-13 0,-18 Z" fill="#FFF6AE" />
+                    <rect x="-4.5" y="0" width="9" height="38" rx="4" fill="url(#pinkCandle)" />
+                    <path d="M-4,11 L4,15 M-4,24 L4,28" stroke="#FFF9FC" stroke-width="1.5" opacity="0.65" />
+                  </g>
+                  <!-- Candle 3 -->
+                  <g transform="translate(316, 114)">
+                    <circle cx="0" cy="-12" r="14" fill="url(#flameGlow)" />
+                    <path class="candle-flame" d="M0,-22 C5,-14 5,-6 0,-4 C-5,-6 -5,-14 0,-22 Z" fill="#FFB830" />
+                    <path class="candle-flame" d="M0,-18 C2.5,-13 2.5,-7 0,-5 C-2.5,-7 -2.5,-13 0,-18 Z" fill="#FFF6AE" />
+                    <rect x="-4.5" y="0" width="9" height="39" rx="4" fill="url(#pinkCandle)" />
+                    <path d="M-4,11 L4,15 M-4,24 L4,28" stroke="#FFF9FC" stroke-width="1.5" opacity="0.65" />
+                  </g>
+                  <!-- Candle 4 -->
+                  <g transform="translate(350, 120)">
+                    <circle cx="0" cy="-12" r="14" fill="url(#flameGlow)" />
+                    <path class="candle-flame" d="M0,-22 C5,-14 5,-6 0,-4 C-5,-6 -5,-14 0,-22 Z" fill="#FFB830" />
+                    <path class="candle-flame" d="M0,-18 C2.5,-13 2.5,-7 0,-5 C-2.5,-7 -2.5,-13 0,-18 Z" fill="#FFF6AE" />
+                    <rect x="-4.5" y="0" width="9" height="36" rx="4" fill="url(#pinkCandle)" />
+                    <path d="M-4,10 L4,14 M-4,22 L4,26" stroke="#FFF9FC" stroke-width="1.5" opacity="0.65" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ============================================================
+                   RIGHT WEDGE SLICE (separates and slides right/down on cut)
+                   ============================================================ -->
+              <g id="cakeRightSlice">
+                <!-- Inner cut face of the separated wedge slice (revealed on move) -->
+                <g id="cakeInnerRight" opacity="0">
+                  <polygon points="368,176 346,164 346,282 368,298" fill="url(#spongeDark)" />
+                  <polygon points="368,208 346,196 346,206 368,218" fill="#FFF5EA" />
+                  <polygon points="368,244 346,232 346,242 368,254" fill="#FFB6D5" />
+                  <polygon points="368,274 346,262 346,270 368,282" fill="#FFF5EA" />
+                  <polygon points="368,176 346,164 346,172 368,184" fill="#532B20" />
+                </g>
+
+                <g clip-path="url(#cakeRightClip)">
+                  <!-- Outer frosting of wedge -->
+                  <path
+                    d="M196,178 L196,282 C196,298 251,308 320,308 C389,308 444,298 444,282 L444,178 Z"
+                    fill="url(#creamFrosting)"
+                    stroke="#EED6C4"
+                    stroke-width="1.5"
+                  />
+                  <ellipse cx="320" cy="178" rx="124" ry="26" fill="#FFF9F2" stroke="#F0D9C8" stroke-width="1.2" />
+                  <path
+                    d="M196,178 C196,162 251,152 320,152 C389,152 444,162 444,178
+                       C444,191 436,216 429,216 C422,216 418,194 410,196
+                       C401,198 398,232 390,232 C382,232 379,198 370,199
+                       C362,200 356,226 348,226 C340,226 336,200 326,201
+                       C316,202 312,238 303,238 C294,238 290,202 280,201
+                       C270,200 264,228 256,228 C248,228 244,198 234,197
+                       C225,196 221,222 213,222 C205,222 196,193 196,178 Z"
+                    fill="url(#chocDrip)"
+                  />
+                  <!-- Strawberry & Cherry on the slice -->
+                  <g transform="translate(384, 158)">
+                    <circle cx="0" cy="3" r="9.5" fill="#D91E53" />
+                    <circle cx="-3" cy="0" r="2.5" fill="rgba(255,255,255,0.45)" />
+                    <path d="M0,-6 Q5,-17 11,-19" stroke="#7A4C3E" stroke-width="2" fill="none" />
+                  </g>
+                  <g transform="translate(418, 165)">
+                    <path d="M0,-11 C8,-11 12,-2 7,6 C4,11 -4,11 -7,6 C-12,-2 -8,-11 0,-11 Z" fill="#F0386B" />
+                    <path d="M-6,-10 Q0,-16 6,-10 Q0,-7 -6,-10 Z" fill="#6BBF78" />
+                    <circle cx="-2" cy="0" r="1" fill="#FFE8A3" />
+                    <circle cx="2" cy="3" r="1" fill="#FFE8A3" />
+                  </g>
+
+                  <!-- 5th Pink Birthday Candle on Slice -->
+                  <g transform="translate(394, 128)">
+                    <circle cx="0" cy="-12" r="14" fill="url(#flameGlow)" />
+                    <path class="candle-flame" d="M0,-22 C5,-14 5,-6 0,-4 C-5,-6 -5,-14 0,-22 Z" fill="#FFB830" />
+                    <path class="candle-flame" d="M0,-18 C2.5,-13 2.5,-7 0,-5 C-2.5,-7 -2.5,-13 0,-18 Z" fill="#FFF6AE" />
+                    <rect x="-4.5" y="0" width="9" height="36" rx="4" fill="url(#pinkCandle)" />
+                    <path d="M-4,10 L4,14 M-4,22 L4,26" stroke="#FFF9FC" stroke-width="1.5" opacity="0.65" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ============================================================
+                   INTERACTIVE CAKE KNIFE (moves across & slices through cake)
+                   ============================================================ -->
+              <g id="cakeKnifeGroup" transform="translate(135, 118) rotate(-18)">
+                <!-- Blade -->
+                <path
+                  d="M0,12 L106,8 C118,8 124,14 114,22 C100,28 50,28 0,24 Z"
+                  fill="url(#knifeBladeGrad)"
+                  stroke="#B5C0D0"
+                  stroke-width="1.2"
+                />
+                <path d="M6,15 L108,12" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85" />
+                <!-- Pastel Pink Handle -->
+                <rect x="-54" y="9" width="56" height="16" rx="8" fill="#F42D83" stroke="#FFF9FC" stroke-width="1.5" />
+                <circle cx="-42" cy="17" r="2.2" fill="#FFF9FC" opacity="0.9" />
+                <circle cx="-18" cy="17" r="2.2" fill="#FFF9FC" opacity="0.9" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Horizontal Knife Slider -->
+          <div class="knife-slider-area" id="knifeSliderArea">
+            <p class="knife-instruction" id="knifeInstruction">Slide the knife to cut the cake ♡</p>
+            <div
+              class="knife-track"
+              id="knifeTrack"
+              role="slider"
+              tabindex="0"
+              aria-label="Slide the knife to cut the cake"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="knife-track-fill" id="knifeTrackFill"></div>
+              <span class="knife-track-label" id="knifeTrackLabel">Drag from left to right →</span>
+              <div class="knife-handle" id="knifeHandle" aria-hidden="true">
+                <!-- Crisp Knife Icon -->
+                <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                  <path d="M6 25L15 16L25 6C27 8 27 13 22 18L17 20L9 28L6 25Z" fill="#FFF9FC" />
+                  <path d="M5 26L11 20" stroke="#FFB6D5" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Celebration State After Cake Is Cut -->
+          <div class="cake-celebration-box" id="cakeCelebrationBox" aria-live="polite">
+            <h2 class="cake-celebration-heading">Yayyy! We Cut the Cake Together! 🎂❤️</h2>
+            <p class="cake-celebration-msg">
+              Happy Birthday, my love! May every single wish you made today come true—and may I always be right beside you for every slice of joy ahead. ♡
+            </p>
+            <div class="cake-celebration-actions">
+              <button type="button" class="btn btn-soft" id="cutAgainBtn">↺ Cut Again</button>
+              <a href="proposal.html" class="btn btn-primary">Open Final Surprise 🎁 →</a>
+              <a href="index.html" class="btn btn-secondary">Back Home ♡</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js?v=13"></script>
+  <script src="js/cake.js"></script>
+</body>
+</html>

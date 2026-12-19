@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vault &amp; Surprise ♡ — For My Boyfriend</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/proposal.css?v=4" />
+</head>
+<body class="proposal-page">
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Floating Rounded Navigation Bar -->
+    <header class="navbar-wrap">
+      <nav class="navbar" aria-label="Proposal page navigation">
+        <a href="index.html" class="nav-brand" aria-label="For My Boyfriend">
+          <img src="public/images/brand-logo.png?v=3" alt="For My Boyfriend Logo" class="nav-brand-logo" width="44" height="44" />
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="index.html#memories">Memories</a></li>
+          <li><a href="cake.html">Birthday</a></li>
+          <li><a href="proposal.html" class="active">Surprise</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="music-toggle-btn"
+            id="proposalNavMusicBtn"
+            data-music-toggle
+            aria-pressed="false"
+            aria-label="Toggle romantic music"
+          >
+            <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span data-music-label>Music</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="proposal-main">
+      <!-- STAGE 1: THE VAULT PASSWORD PANEL -->
+      <section class="vault-card" id="vaultCard" aria-labelledby="vaultTitle">
+        <div class="vault-lock-icon" aria-hidden="true">🔒</div>
+        <h1 class="vault-title" id="vaultTitle">The Vault</h1>
+        <p class="vault-subtitle" id="vaultSubtitle">Enter secret date</p>
+
+        <div class="vault-pin-display" id="vaultPinDisplay" aria-live="polite" aria-label="Entered secret code">
+          <span class="vault-placeholder">••••••••</span>
+        </div>
+
+        <div class="vault-keypad" id="vaultKeypad" role="group" aria-label="Number keypad">
+          <button type="button" class="vault-key" data-digit="1">1</button>
+          <button type="button" class="vault-key" data-digit="2">2</button>
+          <button type="button" class="vault-key" data-digit="3">3</button>
+          <button type="button" class="vault-key" data-digit="4">4</button>
+          <button type="button" class="vault-key" data-digit="5">5</button>
+          <button type="button" class="vault-key" data-digit="6">6</button>
+          <button type="button" class="vault-key" data-digit="7">7</button>
+          <button type="button" class="vault-key" data-digit="8">8</button>
+          <button type="button" class="vault-key" data-digit="9">9</button>
+          <button type="button" class="vault-key" id="vaultBackspaceBtn" aria-label="Backspace">⌫</button>
+          <button type="button" class="vault-key" data-digit="0">0</button>
+          <button type="button" class="vault-key vault-key-clear" id="vaultClearBtn" aria-label="Clear">✕</button>
+        </div>
+
+        <button type="button" class="vault-unlock-btn" id="vaultUnlockBtn">UNLOCK GIFT 💝</button>
+        <p class="vault-feedback" id="vaultFeedback" aria-live="polite"></p>
+        <button type="button" class="vault-hint-btn" id="vaultHintBtn">Need a hint?</button>
+      </section>
+
+      <!-- STAGE 2: RING BOX PROPOSAL CARD (revealed after unlocking The Vault) -->
+      <section class="proposal-card hidden-stage" id="proposalCard" aria-labelledby="proposalTitle">
+        <div class="proposal-ring-media">
+          <img
+            src="public/images/ring-box-3d.jpg"
+            alt="Open pastel pink velvet ring box with a sparkling gold diamond ring"
+          />
+        </div>
+
+        <h2 class="proposal-heading" id="proposalTitle">I Love You ❤️</h2>
+        <p class="proposal-question">Will you be mine forever? 💍</p>
+
+        <div class="proposal-actions" id="proposalActions">
+          <button type="button" class="btn-yes-pill" id="proposalYesBtn">YES 💖</button>
+          <button type="button" class="btn-no-pill" id="proposalNoBtn">NO 🙈</button>
+        </div>
+
+        <!-- Gentle Respectful Response when NO is clicked -->
+        <div class="gentle-no-box" id="gentleNoBox" role="status" aria-live="polite">
+          <p class="gentle-no-msg">That's okay, your feelings matter to me. ❤️</p>
+          <p class="gentle-no-sub">
+            No rush or pressure ever. Thank you for being honest with me — you still mean the world to me.
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <a href="index.html" class="btn btn-soft">Back to Homepage ♡</a>
+            <a href="cake.html" class="btn btn-soft">Cut Birthday Cake 🎂</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       FULL-SCREEN CELEBRATION OVERLAY (ON YES CLICK)
+       ====================================================================== -->
+  <section
+    class="celebration-overlay"
+    id="celebrationOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="celebrationHeading"
+  >
+    <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+    <!-- Glowing Heart Outlines -->
+    <div class="celebration-glow-hearts" aria-hidden="true">
+      <span class="glow-heart-outline" style="top:14%; left:12%;">♡</span>
+      <span class="glow-heart-outline" style="top:20%; right:14%; animation-delay:0.9s;">♡</span>
+      <span class="glow-heart-outline" style="top:54%; left:8%; animation-delay:1.6s;">♡</span>
+      <span class="glow-heart-outline" style="top:48%; right:10%; animation-delay:2.1s;">♡</span>
+    </div>
+
+    <div class="celebration-top-controls">
+      <button type="button" class="celeb-sound-btn" id="celebSoundToggleBtn">🔊 Sound On</button>
+    </div>
+
+    <div class="celebration-center-content">
+      <h2 class="celebration-heading" id="celebrationHeading">
+        Yayyyy! 💖<br />Our Forever Begins! ♾️❤️
+      </h2>
+      <p class="celebration-message">
+        You just made me the happiest person in the world! 🥺❤️
+      </p>
+      <div class="celebration-buttons">
+        <a href="index.html#story" class="btn btn-primary">Continue Our Journey 💕</a>
+        <button type="button" class="btn btn-save-moment" id="saveMomentBtn">Save This Moment</button>
+      </div>
+    </div>
+
+    <!-- Foreground Couple Silhouette, Roses, Gifts, Teddy Bear & Lanterns -->
+    <div class="celebration-foreground" aria-hidden="true">
+      <svg viewBox="0 0 960 180" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE79E" stop-opacity="0.95" />
+            <stop offset="60%" stop-color="#FFB6D5" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FFB6D5" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <path d="M0,180 Q240,126 480,136 Q720,146 960,180 Z" fill="#2A123B" opacity="0.92" />
+
+        <g transform="translate(135, 118)">
+          <circle cx="0" cy="0" r="38" fill="url(#lanternGlow)" />
+          <rect x="-12" y="-16" width="24" height="32" rx="6" fill="#FFE6A3" stroke="#FF99C8" stroke-width="2" />
+          <path d="M-14,-16 L0,-25 L14,-16 Z" fill="#3D1C52" />
+        </g>
+
+        <g transform="translate(215, 126)">
+          <rect x="0" y="6" width="38" height="32" rx="6" fill="#FF8EC0" />
+          <rect x="15" y="6" width="8" height="32" fill="#FFF9FC" opacity="0.9" />
+          <rect x="-3" y="0" width="44" height="9" rx="4" fill="#F42D83" />
+          <circle cx="-18" cy="28" r="9" fill="#E9327E" />
+          <circle cx="-26" cy="34" r="7" fill="#FF92C2" />
+        </g>
+
+        <g transform="translate(320, 122)">
+          <circle cx="-12" cy="-12" r="8" fill="#E0A98A" />
+          <circle cx="12" cy="-12" r="8" fill="#E0A98A" />
+          <circle cx="0" cy="0" r="16" fill="#F0BE9F" />
+          <ellipse cx="0" cy="22" rx="16" ry="18" fill="#F0BE9F" />
+          <circle cx="0" cy="4" r="5" fill="#FFF4EC" />
+          <text x="0" y="25" text-anchor="middle" font-size="13" fill="#F42D83">♥</text>
+        </g>
+
+        <g transform="translate(480, 118)">
+          <circle cx="-22" cy="-36" r="15" fill="#1D0B2B" />
+          <path d="M-40,24 C-42,-12 -32,-20 -22,-20 C-10,-20 -4,-6 -6,24 Z" fill="#1D0B2B" />
+          <circle cx="18" cy="-31" r="14" fill="#1D0B2B" />
+          <path d="M0,24 C0,-8 8,-17 18,-17 C30,-17 38,-6 36,24 Z" fill="#1D0B2B" />
+          <text x="-2" y="-56" text-anchor="middle" font-size="16" fill="#FFB6D5">♡</text>
+        </g>
+
+        <g transform="translate(650, 128)">
+          <rect x="0" y="4" width="36" height="30" rx="6" fill="#DCCBFF" />
+          <rect x="14" y="4" width="7" height="30" fill="#FFF9FC" opacity="0.9" />
+          <circle cx="52" cy="24" r="9" fill="#F42D83" />
+          <circle cx="62" cy="30" r="7" fill="#FFB6D5" />
+        </g>
+
+        <g transform="translate(825, 118)">
+          <circle cx="0" cy="0" r="38" fill="url(#lanternGlow)" />
+          <rect x="-12" y="-16" width="24" height="32" rx="6" fill="#FFE6A3" stroke="#FF99C8" stroke-width="2" />
+          <path d="M-14,-16 L0,-25 L14,-16 Z" fill="#3D1C52" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <script src="js/config.js?v=15"></script>
+  <script src="js/shared.js?v=13"></script>
+  <script src="js/proposal.js"></script>
+</body>
+</html>

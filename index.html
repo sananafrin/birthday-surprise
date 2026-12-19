@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ♡ — For My Boyfriend</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="A romantic pastel birthday gift website crafted with love for my boyfriend." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
+</head>
+<body>
+  <!-- Ambient Floating Hearts & Rose Petals -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Floating Rounded Navigation Bar -->
+    <header class="navbar-wrap">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="#home" class="nav-brand" id="navBrandText" aria-label="For My Boyfriend">
+          <img src="public/images/brand-logo.png?v=3" alt="For My Boyfriend Logo" class="nav-brand-logo" width="44" height="44" />
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#memories">Memories</a></li>
+          <li><a href="#messages">Messages</a></li>
+          <li><a href="proposal.html" class="nav-link-btn">Surprise</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="music-toggle-btn"
+            id="navMusicToggle"
+            data-music-toggle
+            aria-pressed="false"
+            aria-label="Toggle romantic background music"
+          >
+            <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span data-music-label>Music</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section (Two-Column Layout) -->
+      <section class="hero-section" id="home">
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Left Side -->
+            <div class="hero-copy">
+              <div class="hero-badge">✨ Made With All My Love ♡</div>
+              <h1 class="hero-title">
+                <span id="heroLine1">Happy Birthday</span><br />
+                <span class="accent" id="heroLine2">My Love ♡</span>
+              </h1>
+              <p class="hero-desc" id="heroDesc">
+                To the one who makes my life more beautiful, more peaceful, and a lot happier...
+                Happy Birthday! ♡
+              </p>
+
+              <div class="hero-ctas">
+                <a href="proposal.html" class="btn btn-primary" id="heroSurpriseBtn">
+                  Open Your Surprise 🎁
+                </a>
+                <a href="cake.html" class="btn btn-secondary" id="heroCakeBtn">
+                  Let's Cut the Cake 🎂
+                </a>
+              </div>
+
+              <!-- Interactive Sweet Birthday Love Note -->
+              <button
+                type="button"
+                class="love-note-banner"
+                id="heroLoveNoteBtn"
+                aria-label="Tap to read next birthday wish"
+              >
+                <div class="love-note-top">
+                  <span class="love-note-label">💖 A Little Birthday Note</span>
+                  <span class="love-note-tap">Tap for next ↻</span>
+                </div>
+                <p class="love-note-quote" id="heroLoveNoteQuote">
+                  "Every day with you feels like my favorite gift — today we celebrate you! ♡"
+                </p>
+              </button>
+            </div>
+
+            <!-- Right Side: Polaroid Sunset Photo + Paper Reasons Card -->
+            <div class="hero-visual-stack">
+              <figure class="polaroid-frame hero-polaroid">
+                <span class="washi-tape" aria-hidden="true"></span>
+                <div class="polaroid-photo-wrap">
+                  <img
+                    id="heroPolaroidImg"
+                    src="public/images/hero-boyfriend.jpg"
+                    alt="My Boyfriend looking handsome ♡"
+                  />
+                </div>
+                <figcaption class="polaroid-caption" id="heroPolaroidCaption">
+                  Watching sunsets with you is my favorite place to be ♡
+                </figcaption>
+              </figure>
+
+              <aside class="reasons-paper-card" aria-label="Reasons I Love You">
+                <h2 class="reasons-paper-title" id="heroReasonsTitle">Reasons I Love You ♡</h2>
+                <ul class="reasons-checklist" id="heroReasonsChecklist"></ul>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Six Rounded Pastel Feature Cards -->
+      <section class="features-section" aria-label="Explore gifts">
+        <div class="container">
+          <div class="features-grid">
+            <a href="#memories" class="feature-card">
+              <div class="feature-icon">📸</div>
+              <div class="feature-title">Our Memories 📸</div>
+              <div class="feature-hint">Polaroid gallery</div>
+            </a>
+
+            <a href="#story" class="feature-card">
+              <div class="feature-icon">💗</div>
+              <div class="feature-title">Our Story 💗</div>
+              <div class="feature-hint">Moments together</div>
+            </a>
+
+            <a href="#reasons-100" class="feature-card">
+              <div class="feature-icon">💌</div>
+              <div class="feature-title">100 Reasons 💌</div>
+              <div class="feature-hint">Why I adore you</div>
+            </a>
+
+            <a href="#our-song" class="feature-card">
+              <div class="feature-icon">🎵</div>
+              <div class="feature-title">Our Song 🎵</div>
+              <div class="feature-hint">Press play &amp; listen</div>
+            </a>
+
+            <a href="cake.html" class="feature-card">
+              <div class="feature-icon">🎂</div>
+              <div class="feature-title">Your Day 🎂</div>
+              <div class="feature-hint">Cut your cake</div>
+            </a>
+
+            <button type="button" class="feature-card" data-open-surprise>
+              <div class="feature-icon">⭐</div>
+              <div class="feature-title">More Surprises ⭐</div>
+              <div class="feature-hint">Open your gift</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Journey Section (Polaroid Timeline) -->
+      <section class="section" id="story">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-pill">💗 Our Journey</span>
+            <h2 class="section-title">Every Chapter With You ♡</h2>
+            <p class="section-subtitle">
+              From our very first hello to right now, every tiny milestone holds a piece of my heart.
+            </p>
+          </div>
+          <div class="timeline-wrap" id="journeyTimeline"></div>
+        </div>
+      </section>
+
+      <!-- Our Memories Polaroid Gallery -->
+      <section class="section" id="memories">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-pill">📸 Our Memories</span>
+            <h2 class="section-title">Snapshots of Us ♡</h2>
+            <p class="section-subtitle">
+              Click any Polaroid to relive the moment up close.
+            </p>
+          </div>
+          <div class="memories-filters" id="memoriesFilters"></div>
+          <div class="memories-grid" id="memoriesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 100 Reasons I Love You -->
+      <section class="section" id="reasons-100">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-pill">💌 100 Reasons</span>
+            <h2 class="section-title">100 Reasons Why I Love You ♡</h2>
+            <p class="section-subtitle">
+              Tap through each little note, one heartbeat at a time.
+            </p>
+          </div>
+
+          <div class="glass-card reasons100-card">
+            <div class="reason-counter-badge" id="reasonCounterBadge">Reason #1 of 100 ♡</div>
+            <div class="reason-display-box">
+              <p class="reason-text" id="reasonDisplayText"></p>
+            </div>
+            <div class="reason-controls">
+              <button type="button" class="btn btn-soft" id="reasonPrevBtn">← Previous</button>
+              <button type="button" class="btn btn-primary" id="reasonNextBtn">Next Reason ♡ →</button>
+              <button type="button" class="btn btn-soft" id="reasonRandomBtn">✨ Surprise Me</button>
+              <button type="button" class="btn btn-soft" id="reasonAutoBtn">▶ Auto Reveal</button>
+              <button type="button" class="btn btn-soft" id="reasonListToggleBtn">📜 See All</button>
+            </div>
+            <div class="reason-progress-bar" aria-hidden="true">
+              <div class="reason-progress-fill" id="reasonProgressFill" style="width: 1%;"></div>
+            </div>
+            <div class="all-reasons-drawer" id="allReasonsDrawer">
+              <ul class="all-reasons-list" id="allReasonsList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Love Letters & Open When -->
+      <section class="section" id="messages">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-pill">✉️ Messages From My Heart</span>
+            <h2 class="section-title">Love Letters &amp; Open When ♡</h2>
+            <p class="section-subtitle">
+              Little envelopes sealed with warmth for whatever kind of day you're having.
+            </p>
+          </div>
+
+          <div class="letters-layout">
+            <article class="featured-letter-card" id="featuredLetterCard">
+              <div class="letter-wax-seal" aria-hidden="true">♡</div>
+              <h3 class="letter-heading" id="featuredLetterTitle">My Birthday Letter To You 💌</h3>
+              <div class="letter-body" id="featuredLetterBody"></div>
+              <p class="letter-sign" id="featuredLetterSign">Forever &amp; Always Yours ♡</p>
+            </article>
+
+            <div class="open-when-grid" id="openWhenGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Song Music Player -->
+      <section class="section" id="our-song">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-pill">🎵 Our Soundtrack</span>
+            <h2 class="section-title">Our Song ♡</h2>
+            <p class="section-subtitle">
+              Press play for gentle melodies that always remind me of you.
+            </p>
+          </div>
+
+          <div class="glass-card song-player-card" id="songPlayerCard">
+            <div class="song-cover-wrap">
+              <img id="playerCoverImg" src="public/images/couple-bench.jpg" alt="Our Forever Playlist Cover" />
+              <span class="song-badge-floating" id="playerTrackNum">Track 1/3</span>
+            </div>
+            <div>
+              <h3 class="song-title" id="playerSongTitle">Our Forever Playlist ♾️</h3>
+              <p class="song-artist" id="playerSongArtist">For My Boyfriend ♡</p>
+
+              <div class="song-progress-row">
+                <span class="song-time" id="playerCurrentTime">0:00</span>
+                <input
+                  type="range"
+                  class="range-pink"
+                  id="playerSeekSlider"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Song progress"
+                />
+                <span class="song-time" id="playerTotalTime">0:00</span>
+              </div>
+
+              <div class="song-controls-row">
+                <div class="song-transport">
+                  <button type="button" class="icon-circle-btn" id="playerPrevBtn" aria-label="Previous song">⏮</button>
+                  <button type="button" class="play-main-btn" id="playerPlayBtn" aria-label="Play or pause song">▶</button>
+                  <button type="button" class="icon-circle-btn" id="playerNextBtn" aria-label="Next song">⏭</button>
+                </div>
+
+                <div class="volume-control">
+                  <button type="button" class="icon-circle-btn" data-mute-toggle aria-label="Mute or unmute">🔊</button>
+                  <input
+                    type="range"
+                    class="range-pink"
+                    id="playerVolumeSlider"
+                    min="0"
+                    max="1"
+                    step="0.02"
+                    value="0.65"
+                    aria-label="Volume"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Birthday Surprise Envelope -->
+      <section class="section envelope-section" id="surprise">
+        <div class="container">
+          <div class="envelope-card-wrap">
+            <div class="section-header" style="margin-bottom: 24px;">
+              <span class="section-pill">🎀 Click To Open</span>
+              <h2 class="section-title">One More Thing Waiting For You ♡</h2>
+            </div>
+
+            <button
+              type="button"
+              class="surprise-envelope-btn"
+              id="birthdayEnvelopeBtn"
+              aria-label="Open your birthday surprise envelope"
+            >
+              <span class="env-body"></span>
+              <span class="env-flap"></span>
+              <span class="env-letter-peek">
+                <span class="env-letter-text">A Little Birthday Surprise Just For You ♡</span>
+                <span class="env-letter-sub">Tap the ribbon to unwrap your surprise ✨</span>
+              </span>
+              <span class="env-ribbon-v" aria-hidden="true"></span>
+              <span class="env-ribbon-bow" aria-hidden="true">🎀</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Crafted with endless love for <strong>My Boyfriend</strong> ♡ •
+      <a href="cake.html" style="text-decoration: underline;">Cut the Cake 🎂</a> •
+      <a href="proposal.html" style="text-decoration: underline;">Special Surprise 💍</a>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       OPEN YOUR SURPRISE — CENTERED GLASSMORPHIC POPUP
+       ====================================================================== -->
+  <div class="modal-overlay" id="surpriseModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="surpriseHeading">
+    <div class="modal-card">
+      <div class="modal-confetti-layer" id="surpriseConfettiLayer" aria-hidden="true"></div>
+      <button type="button" class="modal-close-btn" data-close-modal="surpriseModal" aria-label="Close surprise popup">✕</button>
+
+      <!-- Glowing Gift Box Illustration -->
+      <div class="gift-glow-box" aria-hidden="true">
+        <svg viewBox="0 0 96 96" width="76" height="76">
+          <defs>
+            <linearGradient id="giftBoxGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFB6D5" />
+              <stop offset="100%" stop-color="#F42D83" />
+            </linearGradient>
+            <linearGradient id="giftLidGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD4E7" />
+              <stop offset="100%" stop-color="#FF7DB6" />
+            </linearGradient>
+          </defs>
+          <rect x="20" y="38" width="56" height="44" rx="10" fill="url(#giftBoxGrad)" />
+          <rect x="15" y="28" width="66" height="14" rx="7" fill="url(#giftLidGrad)" />
+          <rect x="43" y="28" width="10" height="54" rx="3" fill="#FFF9FC" opacity="0.92" />
+          <rect x="20" y="52" width="56" height="8" fill="#FFF9FC" opacity="0.82" />
+          <path d="M48 28 C36 12, 24 22, 34 28 Z" fill="#F42D83" />
+          <path d="M48 28 C60 12, 72 22, 62 28 Z" fill="#FF7CB4" />
+          <circle cx="48" cy="27" r="5" fill="#FFF9FC" />
+        </svg>
+      </div>
+
+      <h2 class="section-title" id="surpriseHeading" style="margin-bottom: 6px;">Your Birthday Surprise ♡</h2>
+      <p class="section-subtitle" style="margin-bottom: 4px;">I've kept something special for you...</p>
+
+      <!-- Five Interactive Surprise Cards -->
+      <div class="surprise-cards-grid">
+        <button type="button" class="surprise-mini-card" id="surpriseCardLetter">
+          <span class="surprise-mini-icon">💌</span>
+          <span class="surprise-mini-title">A Special Letter 💌</span>
+        </button>
+
+        <button type="button" class="surprise-mini-card" id="surpriseCardMemories">
+          <span class="surprise-mini-icon">📸</span>
+          <span class="surprise-mini-title">Our Memories 📸</span>
+        </button>
+
+        <button type="button" class="surprise-mini-card" id="surpriseCardPlaylist">
+          <span class="surprise-mini-icon">🎵</span>
+          <span class="surprise-mini-title">Your Playlist 🎵</span>
+        </button>
+
+        <button type="button" class="surprise-mini-card" id="surpriseCardVideo">
+          <span class="surprise-mini-icon">🎬</span>
+          <span class="surprise-mini-title">A Video Message 🎬</span>
+        </button>
+
+        <a href="proposal.html" class="surprise-mini-card" id="surpriseCardGift">
+          <span class="surprise-mini-icon">🎁</span>
+          <span class="surprise-mini-title">A Little Gift 🎁</span>
+        </a>
+      </div>
+
+      <a href="proposal.html" class="btn btn-primary" id="surpriseMainProceedBtn">
+        Let's See It ♡ →
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Our Memories -->
+  <div class="modal-overlay" id="memoryLightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" style="max-width: 600px;">
+      <button type="button" class="modal-close-btn" data-close-modal="memoryLightboxModal" aria-label="Close photo preview">✕</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <h3 class="section-title" id="lightboxTitle" style="font-size: 2rem;"></h3>
+      <p id="lightboxCaption" style="font-family: var(--font-hand); font-size: 1.45rem; color: var(--text-dark); margin-bottom: 16px;"></p>
+      <div style="display: flex; justify-content: center; gap: 12px;">
+        <button type="button" class="btn btn-soft" id="lightboxPrevBtn">← Prev</button>
+        <button type="button" class="btn btn-soft" id="lightboxNextBtn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Letter Reader Modal (Open When / Special Letter) -->
+  <div class="modal-overlay" id="letterReaderModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" style="max-width: 580px; text-align: left;">
+      <button type="button" class="modal-close-btn" data-close-modal="letterReaderModal" aria-label="Close letter">✕</button>
+      <span class="section-pill" id="letterModalBadge">💌 For You</span>
+      <h3 class="letter-heading" id="letterModalTitle" style="margin-top: 6px;"></h3>
+      <div class="letter-body" id="letterModalBody"></div>
+      <p class="letter-sign" id="letterModalSign"></p>
+    </div>
+  </div>
+
+  <!-- Video Message Modal -->
+  <div class="modal-overlay" id="videoMessageModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" style="max-width: 650px;">
+      <button type="button" class="modal-close-btn" data-close-modal="videoMessageModal" aria-label="Close video message">✕</button>
+      <h3 class="section-title" id="videoModalTitle" style="font-size: 2.1rem;">A Birthday Reel Just For You 🎬</h3>
+      <div id="videoPlayerContainer"></div>
+      <p style="font-size: 0.9rem; color: var(--text-soft); margin-top: 10px;">
+        Made from my favorite memories of us ♡
+      </p>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=10"></script>
+  <script src="js/shared.js?v=13"></script>
+  <script src="js/home.js?v=11"></script>
+</body>
+</html>
